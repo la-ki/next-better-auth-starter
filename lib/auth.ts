@@ -41,7 +41,7 @@ export const auth = betterAuth({
       enabled: true,
       async sendChangeEmailConfirmation({ user, newEmail, url }) {
         await sendEmail({
-          to: user.email,
+          to: newEmail,
           subject: "Verify your new email",
           text: `Your email has been changed to ${newEmail}. Please verify your new email by clicking on the following link: ${url}`,
         });
