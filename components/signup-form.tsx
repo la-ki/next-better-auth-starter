@@ -27,6 +27,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { passwordSchema } from "@/lib/password";
+import Link from "next/link";
 
 export function SignUpForm({
   className,
@@ -37,7 +39,7 @@ export function SignUpForm({
   const formSchema = z.object({
     name: z.string().min(2),
     email: z.string().email(),
-    password: z.string().min(8),
+    password: passwordSchema,
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -144,17 +146,13 @@ export function SignUpForm({
                   )}
                 </Button>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account? <a href="#">Sign up</a>
+                  Already have an account? <Link href="/login">Login</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>
           </form>
         </CardContent>
       </Card>
-      <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
-      </FieldDescription>
     </div>
   );
 }
